@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="BLOODWORLD期間限定イベント『SNOWDOME DREAMER』。雪の降る冬の学園で、クリスマスの文化祭を準備するひと冬限りの夢。">
+  <title>SNOWDOME DREAMER — BLOODWORLD EVENT 001</title>
+  <link rel="stylesheet" href="event.css">
+  <script src="event.js" defer></script>
+</head>
+<body class="dream-locked">
+  <div class="dream-grain" aria-hidden="true"></div>
+  <div class="dream-vignette" aria-hidden="true"></div>
+  <canvas class="page-snow" id="pageSnow" aria-hidden="true"></canvas>
+
+  <section class="dream-entry" id="dreamEntry" aria-labelledby="dreamEntryTitle">
+    <div class="entry-stars" aria-hidden="true"></div>
+    <div class="entry-clock"><span>00:00</span><i></i><span>WINTER / DREAM</span></div>
+    <div class="entry-entry-copy">
+      <p class="entry-overline">BLOODWORLD PRESENTS / EVENT 001</p>
+      <p class="entry-smallline">SOMEWHERE BETWEEN MEMORY AND SLEEP</p>
+      <h1 id="dreamEntryTitle">SNOWDOME<br><em>DREAMER</em></h1>
+      <p class="entry-jp">硝子の中に閉じ込められた、ひと冬限りの青春。</p>
+      <button class="dream-enter" id="dreamEnter" type="button"><span class="enter-glyph">✧</span><span>夢の中へ</span><small>TOUCH TO FALL ASLEEP</small></button>
+    </div>
+    <div class="entry-footer"><span>THE CITY IS FALLING ASLEEP</span><span>12.01 — 12.31</span></div>
+    <div class="entry-sleep-flash" id="sleepFlash" aria-hidden="true"></div>
+  </section>
+
+  <header class="dream-header" id="top">
+    <a class="dream-brand" href="index.html" aria-label="BLOODWORLDに戻る"><span class="brand-sigil">B</span><span>BLOODWORLD<small>LIMITED EVENT / 001</small></span></a>
+    <div class="header-event-mark">❄ <span>SNOWDOME DREAMER</span></div>
+    <button class="dream-menu-toggle" id="dreamMenuToggle" type="button" aria-expanded="false" aria-controls="dreamNav" aria-label="メニューを開く"><i></i><i></i><i></i></button>
+    <nav class="dream-nav" id="dreamNav" aria-label="イベントメニュー">
+      <a href="#story">STORY</a>
+      <a href="#dream-globe">SNOW GLOBE</a>
+      <a href="#outline">OUTLINE</a>
+      <a href="#acts">PROGRAM</a>
+      <a href="index.html">BLOODWORLDへ戻る ↗</a>
+    </nav>
+  </header>
+
+  <main class="dream-main" id="dreamMain">
+    <section class="dream-hero" aria-labelledby="eventTitle">
+      <div class="hero-snowline" aria-hidden="true"></div>
+      <div class="dream-hero-copy">
+        <p class="dream-eyebrow"><span></span> A LIMITED WINTER EVENT / 2026</p>
+        <h1 id="eventTitle">SNOWDOME<br><em>DREAMER</em></h1>
+        <p class="dream-hero-jp">硝子の中に閉じ込められた、<br>ひと冬限りの青春の物語。</p>
+        <div class="hero-event-dates"><span>12.01</span><i>—</i><span>12.31</span><small>開催期間</small></div>
+        <a class="dream-scroll" href="#story"><span></span>SCROLL INTO THE DREAM</a>
+      </div>
+      <div class="hero-moon" aria-hidden="true"></div>
+      <div class="hero-trees" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-bottom-caption"><span>ONE DREAM / ONE WINTER</span><span>祈京 — THE CITY OF THIRST</span></div>
+    </section>
+
+    <section class="dream-story dream-section" id="story">
+      <div class="dream-section-index"><span>01</span> THE SAME DREAM</div>
+      <div class="story-title"><p class="dream-eyebrow">WHEN THE CITY CLOSED ITS EYES</p><h2>街は眠り、<br><em>夢はひとつになった。</em></h2></div>
+      <div class="story-prose">
+        <p>────ある日、街は静かな眠りに包まれた。</p>
+        <p>とある1人のロードの能力が暴走したことにより、街に暮らす人々が一斉に眠りにつくという不可思議な現象が発生したのだ。</p>
+        <p>そして、眠りについた者たちは皆、ひとつの同じ夢を見ていた。</p>
+        <div class="story-emphasis"><span>THE DREAM BEGINS</span><strong>そこは、雪の降り積もる冬の学園。</strong></div>
+        <p>昨日まで敵同士だった者も、異なる組織に身を置いていた者も、今は同じ学び舎で過ごす生徒のひとり。</p>
+        <p>誰もがその日常を当たり前のものとして受け入れ、夢であることにさえ気づかない。</p>
+        <p>どうやら学園では、クリスマスに開催される文化祭を目前に控え、準備の真っ最中らしい。教室を彩る飾りつけ、廊下に響く笑い声、放課後に交わされる秘密の約束。</p>
+        <p>それぞれの組織はクラスや部活動へと姿を変え、思い思いの出し物を披露することになる。</p>
+        <p>限られた資材を巡って争うこともあれば、普段なら決して手を取り合わない者たちが、ひとつの目標に向かって協力することもあるだろう。</p>
+        <p>そして、そんな学園にはひとつの噂が囁かれていた。</p>
+        <blockquote>「クリスマスの文化祭で、大切な人に贈り物をすると、その想いは必ず届く」</blockquote>
+        <p>それは恋の成就を願うおまじないか、それとも夢が見せる小さな奇跡か。</p>
+        <p>不思議なことに、この夢の中で贈られた品物だけは、目覚めた後も持ち主の手元に残るという。</p>
+        <p>やがて夢は醒め、誰もが元いた世界へと帰っていく。けれど、雪の降る学園で交わした言葉も、誰かと過ごした時間も、手のひらに残された小さな贈り物も。</p>
+        <p class="story-last">きっと、夢だったというだけでは片づけられない。</p>
+      </div>
+    </section>
+
+    <section class="globe-section" id="dream-globe">
+      <div class="globe-heading"><p class="dream-eyebrow">SHAKE THE MEMORY</p><h2>硝子の中に、<em>冬を閉じ込めて。</em></h2><p>スノードームをスワイプしてみてください。<br>端末を傾けると、雪もその向きへ流れていきます。</p></div>
+      <div class="globe-stage">
+        <div class="globe-halo" aria-hidden="true"></div>
+        <div class="snow-globe" id="snowGlobe" aria-label="雪が舞うスノードーム。スワイプまたは端末を傾けて雪を動かせます。">
+          <div class="globe-glass-shine" aria-hidden="true"></div>
+          <canvas id="globeSnow" class="globe-snow" aria-hidden="true"></canvas>
+          <div class="globe-village" aria-hidden="true">
+            <div class="village-moon"></div>
+            <div class="village-star star-a">✦</div><div class="village-star star-b">✧</div>
+            <div class="school-building"><div class="school-roof"></div><div class="school-attic">✦</div><div class="school-windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="school-door"></div></div>
+            <div class="snow-ground"></div>
+            <div class="pine pine-a"><i></i><b></b></div><div class="pine pine-b"><i></i><b></b></div><div class="pine pine-c"><i></i><b></b></div>
+            <div class="lamp-post"><i></i></div>
+          </div>
+          <div class="globe-glint" aria-hidden="true"></div>
+        </div>
+        <div class="globe-base"><span>SNOWDOME DREAMER</span><i></i><small>12 / 01 — 12 / 31</small></div>
+      </div>
+      <div class="globe-controls">
+        <button class="tilt-button" id="tiltButton" type="button"><span>↻</span> 端末の傾きを使う</button>
+        <span class="tilt-status" id="tiltStatus" aria-live="polite">SWIPE TO MOVE THE SNOW</span>
+        <button class="snow-reset" id="snowReset" type="button">雪を舞い上げる ↗</button>
+      </div>
+      <p class="globe-note">※端末の傾き検知に対応していない場合や、許可できない場合はスワイプ操作でお楽しみください。</p>
+    </section>
+
+    <section class="event-outline dream-section" id="outline">
+      <div class="dream-section-index"><span>02</span> EVENT INFORMATION</div>
+      <div class="outline-top"><p class="dream-eyebrow">A WINTER SCHOOL FESTIVAL</p><h2>夢の学園で、<br><em>もう一度、青春を。</em></h2></div>
+      <div class="event-info-grid">
+        <article><span>PERIOD / 開催期間</span><strong>12.01 <i>—</i> 12.31</strong><small>DECEMBER / ONE MONTH</small></article>
+        <article><span>PLACE / 開催場所</span><strong>イベント用<br>サブトーク</strong><small>IN THE EVENT SUB CHAT</small></article>
+        <article><span>SETTING / 特別ルール</span><strong>戦闘可能・能力使用可能</strong><small>GAG DREAM WORLD</small></article>
+      </div>
+      <div class="event-special-note"><span class="note-star">✧</span><div><strong>夢の中では、少しだけ自由に。</strong><p>今回のイベントでは戦闘・能力使用が可能です。夢の中で死亡することはなく、建物が壊れても絡みが終わる頃には元通り。いつもの世界とは少し違う、ギャグ時空としてお楽しみください。</p></div></div>
+    </section>
+
+    <section class="program-section" id="acts">
+      <div class="dream-section program-inner">
+        <div class="dream-section-index"><span>03</span> FESTIVAL PROGRAM</div>
+        <div class="program-heading"><p class="dream-eyebrow">TWO ACTS / ONE CHRISTMAS</p><h2>文化祭までの、<br><em>ふたつの幕。</em></h2><p>準備の日々も、祭りの夜も。<br>夢の学園で何を選び、誰と過ごすかはあなた次第。</p></div>
+        <article class="act-card act-one">
+          <div class="act-number">ACT <b>01</b></div><div class="act-main"><span class="act-period">PREPARATION DAYS</span><h3>文化祭準備期間</h3><p>クリスマスの文化祭に向け、各クラス・部活動で出し物の準備を進めます。</p><p>資材や設備には限りがあり、時にはその所有権を巡って衝突が起こることもあるかも？もちろん、他のクラスや部活動と協力し、ひとつの出し物を完成させることも可能です。</p><strong>対立するか、手を取り合うか。夢の学園でどのような青春を過ごすかは、皆さん次第です。</strong></div>
+          <div class="act-decoration" aria-hidden="true">01</div>
+        </article>
+        <article class="act-card act-two">
+          <div class="act-number">ACT <b>02</b></div><div class="act-main"><span class="act-period">CHRISTMAS EVE / FESTIVAL</span><h3>聖夜の文化祭</h3><p>いよいよ迎える、クリスマスの文化祭。各クラス・部活動が準備してきた出し物を披露し、自由に交流を楽しむ期間となります。</p><p>また、学園には「文化祭の日に想い人へ贈り物をすると、ふたりは結ばれる」という噂が広まっています。</p><p>この日に贈られたプレゼントは、夢から目覚めた後も消えることなく、現実へと持ち帰ることができます。</p><strong>それが恋の証となるのか、友情の証となるのか。それとも、二度と戻らない夢の思い出となるのか。</strong><small>※強すぎるものではなく、常識の範囲内での贈り物にしてください。</small></div>
+          <div class="act-decoration" aria-hidden="true">02</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dream-ending">
+      <div class="ending-snow" aria-hidden="true">✧　❄　✦　❅　✧　❄</div>
+      <p class="dream-eyebrow">WHEN THE DREAM IS OVER</p>
+      <h2>降り積もる雪は、<br>いつか溶けてしまうけれど。</h2>
+      <p class="ending-final">硝子の中で見た夢だけは、<br><em>どうか永遠に。</em></p>
+      <div class="ending-credit"><span>PROPOSAL &amp; CREATION</span><strong>すれん　／　シード</strong></div>
+      <a class="back-to-world" href="index.html">BLOODWORLDへ戻る <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="dream-footer"><a href="index.html">BLOODWORLD</a><span>SNOWDOME DREAMER / EVENT 001</span><a href="#top" id="backTop">BACK TO TOP ↑</a></footer>
+
+  <button class="dream-sound" id="dreamSound" type="button" aria-pressed="false" aria-label="イベントの環境音を再生"><span>♫</span><small>SOUND OFF</small></button>
+</body>
+</html>
