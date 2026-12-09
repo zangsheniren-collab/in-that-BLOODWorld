@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090809">
+  <meta name="description" content="BLOODWORLD — 血が生存の糧となった世界。文明崩壊から15年後の祈京・緋川・漆花を舞台にした創作ロールプレイ。">
+  <title>BLOODWORLD — 血と魔の時代</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="audio.js" defer></script>
+  <script src="effects.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas class="ash-canvas" id="ashCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+  <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+  <audio id="backgroundMusic" src="bloodworld-ambience.mp3" preload="none" loop></audio>
+  <div class="site-noise" aria-hidden="true"></div>
+  <div class="site-vignette" aria-hidden="true"></div>
+  <div class="blood-layer" id="bloodLayer" aria-hidden="true"></div>
+  <button class="blood-hint" id="bloodHint" type="button" aria-label="長押しして深紅のインクで画面に痕跡を残す"><span class="blood-hint-dot"></span><span>長押しで、痕跡を残す</span><small>PRESS &amp; HOLD</small></button>
+  <div class="audio-dock"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="BGMを再生"><span class="sound-icon">♫</span><span class="sound-label">SOUND OFF</span><span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><label class="audio-volume"><span>VOL</span><input id="audioVolume" type="range" min="0" max="100" value="36" aria-label="BGM音量"><output id="audioVolumeValue">36</output></label></div>
+
+  <div class="entry-screen" id="entryScreen" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="entry-grain" aria-hidden="true"></div>
+    <p class="entry-kicker">A WORLD AFTER THE THIRST</p>
+    <button class="entry-title" id="entryTrigger" type="button" aria-label="BLOODWORLDの世界へ進む">
+      <span class="glitch-word" data-text="BLOODWORLD">BLOODWORLD</span>
+      <span class="entry-hint">CLICK TO ENTER <span class="pulse-dot"></span></span>
+    </button>
+    <p class="entry-warning">この先にあるのは、かつての日常ではない。</p>
+    <div class="entry-bottom"><span>EST. 3XXX / 06.06</span><span>祈京・緋川・漆花</span></div>
+  </div>
+
+  <div class="threshold" id="threshold" aria-hidden="true">
+    <div class="threshold-inner">
+      <p class="eyebrow">ACCESS CONFIRMED / BLOODWORLD</p>
+      <h2 id="entryTitle">ここから先は、<br><em>引き返せません。</em></h2>
+      <p>血を求める者。血を差し出す者。<br>そして、そのどちらにもならずに生きようとする者。</p>
+      <button class="button button-primary" id="continueButton" type="button">それでも進む <span>→</span></button>
+      <span class="threshold-index">WARNING 0001</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="BLOODWORLD トップ">
+      <span class="brand-mark">B</span>
+      <span class="brand-name">BLOOD<span>WORLD</span><small>THE AGE OF BLOOD &amp; MAGIC</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <a href="#story">WORLD</a>
+      <a href="#cities">CITIES</a>
+      <a href="#system">SYSTEM</a>
+      <a href="#ranks">RANK</a>
+      <a href="#rules">RULES</a>
+      <a class="nav-event" href="event.html">CURRENT EVENT <span>❄</span></a>
+      <a class="nav-join" href="#join">JOIN <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-date"><span class="status-dot"></span> 15 YEARS AFTER THE FIRST THIRST</p>
+        <h1 id="heroTitle">BLOOD<span>WORLD</span></h1>
+        <p class="hero-subtitle">血と魔の時代を、生き抜け。</p>
+        <p class="hero-copy">西暦3XXX年6月6日。<br>人類は、満たされることのない飢えを知った。</p>
+        <a class="button button-outline" href="#story">世界の記録を読む <span>↓</span></a>
+      </div>
+      <div class="hero-side-note">THE WORLD HAS CHANGED — 06.06</div>
+      <div class="hero-bottom"><span>祈京 / KIKYO</span><span>緋川 / HIKAWA</span><span>漆花 / SHIKKA</span></div>
+      <div class="hero-scroll" aria-hidden="true"><span></span>SCROLL TO DESCEND</div>
+    </section>
+
+    <section class="event-teaser section-wrap" aria-labelledby="eventTeaserTitle">
+      <div class="event-teaser-orbit" aria-hidden="true"></div>
+      <div class="event-teaser-copy">
+        <p class="eyebrow">LIMITED EVENT / 12.01 — 12.31</p>
+        <span class="event-teaser-kicker">NOW OPEN · DREAM SCENARIO</span>
+        <h2 id="eventTeaserTitle">SNOWDOME<br><em>DREAMER</em></h2>
+        <p>街が眠りに落ちた夜。目を覚ました先は、雪の降る冬の学園だった。<br>クリスマスの文化祭まで、ひと冬限りの夢が始まる。</p>
+        <a class="button button-outline" href="event.html">夢のページを開く <span>↗</span></a>
+      </div>
+      <div class="event-teaser-art" aria-hidden="true"><div class="teaser-globe"><i></i><b></b><span>❄</span></div><div class="teaser-orbit-ring"></div></div>
+      <div class="event-teaser-foot"><span>EVENT 001</span><span>ONE WINTER ONLY</span><span>OPEN THE DREAM →</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="story">
+      <div class="section-label"><span>01</span> WORLD RECORD</div>
+      <div class="intro-layout">
+        <div class="intro-heading">
+          <p class="eyebrow">THE DAY EVERYTHING ENDED</p>
+          <h2>その日を境に、<br>人類は<strong>“終わり”</strong>を知った。</h2>
+          <div class="red-rule"></div>
+          <p class="intro-date">西暦 3XXX年 6月6日</p>
+        </div>
+        <div class="intro-text">
+          <p>人々は突然、底知れぬ「飢え」に襲われた。食べても、飲んでも、何をどれほど口にしても、その飢えは癒えない。</p>
+          <p>やがて発見された、唯一の生存方法。それは<strong>他人の血に宿る“魔力”を摂取すること</strong>だった。</p>
+          <p>真実が知られた瞬間、秩序は崩れた。隣人は敵となり、家族でさえ獲物となる。文明は赤く染まり、かつての世界は沈んでいった。</p>
+          <p>そして現在。あの飢餓が始まってから15年。弱者は喰われ、強者は王となる。それでもなお、抗い、進もうとする者たちがいる。</p>
+          <p class="intro-last">これは、血と魔の時代を生きる者たちの、<em>希望と絶望の物語。</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="世界の言葉">
+      <div class="quote-mark">“</div>
+      <p>生きるために、誰かの血が必要になった。</p>
+      <span>THE FIRST THIRST / 06.06</span>
+    </section>
+
+    <section class="cities section-wrap" id="cities">
+      <div class="section-heading">
+        <div class="section-label"><span>02</span> THE THREE CITIES</div>
+        <p class="eyebrow">WHERE THE STORY TAKES PLACE</p>
+        <h2>三つの街。<br><em>三つの生存圏。</em></h2>
+        <p class="section-description">物語の舞台は、互いに隣接する三つの都市。<br>同じ崩壊を迎えた街でも、その姿は大きく異なる。</p>
+      </div>
+      <div class="city-grid">
+        <article class="city-card city-kikyo">
+          <div class="city-number">CITY 01</div><div class="city-symbol">祈</div>
+          <div class="city-content"><p class="city-en">KIKYO</p><h3>祈京 <small>ききょう</small></h3><p>かつて、この国で最も栄えていた都。今では血に飢えた人々で溢れ、皮肉を込めて「飢京」と呼ばれることもある。</p></div>
+          <span class="city-tag">FORMER CAPITAL</span>
+        </article>
+        <article class="city-card city-hikawa">
+          <div class="city-number">CITY 02</div><div class="city-symbol">緋</div>
+          <div class="city-content"><p class="city-en">HIKAWA</p><h3>緋川 <small>ひかわ</small></h3><p>祈京に隣接する海沿いの港町。漁業や貿易業が盛んで、かつては住宅地も広く栄えていた。</p></div>
+          <span class="city-tag">COASTAL PORT</span>
+        </article>
+        <article class="city-card city-shikka">
+          <div class="city-number">CITY 03</div><div class="city-symbol">漆</div>
+          <div class="city-content"><p class="city-en">SHIKKA</p><h3>漆花 <small>しっか</small></h3><p>異様なほど発達した地下街が特徴。排水機能を失い、地下空間の約半分が浸水している。</p></div>
+          <span class="city-tag">FLOODED UNDERGROUND</span>
+        </article>
+      </div>
+      <p class="city-footnote"><span>※</span> 飢餓発生後、公開されている三都市の外から来た設定・三都市の外へ向かうロールはできません。</p>
+    </section>
+
+    <section class="system-section" id="system">
+      <div class="section-wrap">
+        <div class="section-label"><span>03</span> THE RULE OF SURVIVAL</div>
+        <div class="system-heading"><div><p class="eyebrow">BLOOD / MANA / LIFE</p><h2>血に溶けた魔力が、<br><em>命をつなぐ。</em></h2></div><p>魔力は特別な力であると同時に、生命活動を支えるエネルギー。<br>この世界では、力を使うことも、生き続けることも、魔力と切り離せない。</p></div>
+        <div class="fact-grid">
+          <article class="fact-card"><span class="fact-no">01 / TASTE</span><div class="fact-icon">滴</div><h3>甘い魔力</h3><p>魔力そのものには甘い味と匂いがある。血液に最も多く含まれるが、唾液など他の体液にも溶け込んでいる。</p></article>
+          <article class="fact-card"><span class="fact-no">02 / SOURCE</span><div class="fact-icon">息</div><h3>空気からの吸収</h3><p>空気中にも微細な魔力が存在し、呼吸で取り込める。ただし通常は、生存に必要な量には届かない。</p></article>
+          <article class="fact-card"><span class="fact-no">03 / EXCEPTION</span><div class="fact-icon">∞</div><h3>息喰い</h3><p>空気からの魔力吸収だけで生命活動を維持できる体質。希少であり、強者にも、狙われる存在にもなりうる。</p></article>
+          <article class="fact-card"><span class="fact-no">04 / ABILITY</span><div class="fact-icon">術</div><h3>能力の使用</h3><p>人間は蓄えた魔力を消費して能力を使う。能力と魔力は、飢餓が起こる以前から人間に備わっていた。</p></article>
+          <article class="fact-card"><span class="fact-no">05 / BODY</span><div class="fact-icon">命</div><h3>生命力との直結</h3><p>魔力は生命力そのもの。魔力が尽きれば生命活動を維持できず、身体は動かなくなる。</p></article>
+          <article class="fact-card"><span class="fact-no">06 / FOOD</span><div class="fact-icon">食</div><h3>食事の意味</h3><p>普通の食事は味わえるが、飢えは満たせない。身体に必要な栄養は、体内で魔力から生成される。</p></article>
+        </div>
+        <div class="system-note"><span class="note-icon">!</span><p><strong>重要：</strong>魔力を抽出したり、別のエネルギーへ変換したりする技術は存在しない。飢餓が起きているのも、魔力を持つのも人間だけである。</p></div>
+      </div>
+    </section>
+
+    <section class="society section-wrap" id="society">
+      <div class="section-label"><span>04</span> LIFE AFTER COLLAPSE</div>
+      <div class="society-layout">
+        <div><p class="eyebrow">A BROKEN CIVILIZATION</p><h2>文明は消えた。<br><em>暮らしは残った。</em></h2></div>
+        <div class="society-copy"><p>国の機関と秩序が崩壊し、かつての通貨は機能を失った。人々は物々交換やサービス交換によって暮らしている。</p><p>それでも、電気・水道・ガスはなぜか今も通っている。テレビ放送は止まり、都市の設備も失われつつあるが、世界は完全な無の中にあるわけではない。</p></div>
+      </div>
+      <div class="society-strip">
+        <div><span>ECONOMY</span><strong>物々交換</strong><small>旧通貨はほぼ無価値</small></div>
+        <div><span>INFRASTRUCTURE</span><strong>電気・水道・ガス</strong><small>一部の生活基盤は稼働中</small></div>
+        <div><span>TECHNOLOGY</span><strong>失われた製造力</strong><small>高度な設備・物資が不足</small></div>
+      </div>
+      <div class="black-market">
+        <div class="market-stamp">UNDERGROUND<br>TRADE</div>
+        <div><p class="eyebrow">THE BLACK MARKET</p><h3>闇市 — 生きるための取引所。</h3><p>情報、武器、薬物、血液、スレイブなどが秘密裏に取引される場所。商人は中立の立場を保ち、誰でも出店できる。交渉する者、売る者、買う者。それぞれの事情が交差する。</p></div>
+      </div>
+    </section>
+
+    <section class="chronicle-section section-wrap" id="chronicle">
+      <div class="section-label"><span>05</span> AFTER THE FIRST THIRST</div>
+      <div class="chronicle-heading"><div><p class="eyebrow">FIFTEEN YEARS OF COLLAPSE</p><h2>終わりから、<br><em>十五年。</em></h2></div><p>あの日に何が起きたのか。何が失われ、何が残ったのか。<br>ここに記すのは、世界が変わってから現在に至るまでの大まかな記録。</p></div>
+      <div class="timeline">
+        <article><span class="timeline-year">DAY 01</span><span class="timeline-dot"></span><div><h3>最初の飢餓</h3><p>西暦3XXX年6月6日。人々が一斉に異常な飢えを訴え始める。食事や水では満たされないことが判明する。</p></div></article>
+        <article><span class="timeline-year">DISCOVERY</span><span class="timeline-dot"></span><div><h3>血と魔力の発見</h3><p>他人の血液に含まれる魔力を摂取すると飢えが和らぐことが発見され、奪い合いが広がる。</p></div></article>
+        <article><span class="timeline-year">COLLAPSE</span><span class="timeline-dot"></span><div><h3>国家と秩序の崩壊</h3><p>行政・物流・通貨の仕組みが機能を失い、都市ごとに独自の勢力と生存圏が生まれていく。</p></div></article>
+        <article class="timeline-now"><span class="timeline-year">YEAR 15 / NOW</span><span class="timeline-dot"></span><div><h3>血と魔の時代</h3><p>三つの街を舞台に、人々はそれぞれの方法で生き延びている。強さ、交渉、仲間、あるいは運。生き方はひとつではない。</p></div></article>
+      </div>
+    </section>
+
+    <section class="tech-section" id="technology">
+      <div class="section-wrap">
+        <div class="section-label"><span>06</span> REMNANTS OF TECHNOLOGY</div>
+        <div class="tech-heading"><p class="eyebrow">A FUTURE THAT COULD NOT BE SAVED</p><h2>未来の技術は、<br><em>瓦礫の中に眠る。</em></h2><p>飢餓以前、人類の技術は高度に発達していた。だが、知識が残っていることと、再び作れることは同じではない。</p></div>
+        <div class="tech-grid">
+          <article><span class="tech-symbol">AI</span><h3>人工知能・小型回路</h3><p>AIと回路の小型化は大きく進歩しており、サイボーグやアンドロイドも極少数ながら存在する。</p><small>KNOWLEDGE REMAINS</small></article>
+          <article><span class="tech-symbol">機</span><h3>大型機械・兵器</h3><p>設計・製造技術自体は存在するが、資材・設備・工場が不足しているため、新規製造は現実的ではない。</p><small>PRODUCTION: LIMITED</small></article>
+          <article><span class="tech-symbol">廃</span><h3>放置された遺産</h3><p>重機や兵器の多くは、整備不良や争奪戦によって機能を失い、十五年の間に鉄屑と化している。</p><small>RUINS OF THE OLD WORLD</small></article>
+        </div>
+        <div class="tech-footnote"><span>!</span> 完全な機械のキャラクターは能力を使用できない。能力を使えるかどうかは、人間性・肉体・血液循環の有無など、設定ルールに従う。</div>
+      </div>
+    </section>
+
+    <section class="rank-section" id="ranks">
+      <div class="section-wrap">
+        <div class="section-label"><span>07</span> THE POWER HIERARCHY</div>
+        <div class="rank-heading"><p class="eyebrow">STRENGTH DEFINES STATUS</p><h2>力が、階級を決める。</h2><p>秩序が崩壊した世界で生まれた階級制度「ランク」。<br>ランクは身体能力と能力の強さを合わせた、あくまで強さの目安である。</p></div>
+        <div class="rank-list">
+          <article class="rank-card rank-slave"><div class="rank-order">01</div><div class="rank-name"><span>SLAVE</span><h3>スレイブ</h3></div><div class="rank-desc"><p>最も非力な存在。上位の階級に支配され、血を捧げる立場に置かれることが多い。別名、血奴隷。</p><small>戦闘能力を一切持たない。</small></div><div class="rank-mark">S</div></article>
+          <article class="rank-card rank-civil"><div class="rank-order">02</div><div class="rank-name"><span>CIVIL</span><h3>シビル</h3></div><div class="rank-desc"><p>複数人で協力すれば、ドミナントにも匹敵しうる。ロードから身を守るため、対抗組織を作る者も多い。</p><small>スレイブと合わせて人口の約98％。</small></div><div class="rank-mark">C</div></article>
+          <article class="rank-card rank-dominant"><div class="rank-order">03</div><div class="rank-name"><span>DOMINANT</span><h3>ドミナント</h3></div><div class="rank-desc"><p>シビルが3人束になっても及ばないほどの力を持つ。スレイブやシビルを従え、小規模な組織を率いることもある。</p><small>それでもロードには及ばない。</small></div><div class="rank-mark">D</div></article>
+          <article class="rank-card rank-lord"><div class="rank-order">04</div><div class="rank-name"><span>LORD</span><h3>ロード</h3></div><div class="rank-desc"><p>最上位の存在。多くのスレイブを従え、シビルやドミナントをねじ伏せるほどの力を持つ。</p><small>加入から1か月経過後に作成可能。1人1キャラまで。</small></div><div class="rank-mark">L</div></article>
+        </div>
+        <div class="rank-caution"><span>!</span><p>ランクによって身体能力に大きな差はない。ドミナント・ロードでも、身体能力はアスリート程度を目安とし、それ以上の力は能力で表現する。</p></div>
+      </div>
+    </section>
+
+    <section class="rules section-wrap" id="rules">
+      <div class="section-label"><span>08</span> PLAY RULES</div>
+      <div class="rules-heading"><p class="eyebrow">KEEP THE STORY FAIR</p><h2>この世界を、<em>みんなで楽しむために。</em></h2><p>参加前に、必ずルールを確認してください。迷ったときや判断に困ったときは、管理人へ相談しましょう。</p></div>
+      <div class="rule-columns">
+        <article class="rule-block"><span class="rule-index">01 — ROLEPLAY</span><h3>ロールプレイ</h3><ul><li>確定ロル・豆ロルは禁止。相手と相談した場合を除く。</li><li>読みづらい表現や過激すぎるロルは控える。</li><li>割り込み、同じサブトークルームでのドッペルは禁止。</li><li>絡みはサブトークルームかノートで行う。</li><li>闇市での戦闘は禁止。戦闘は勝敗にこだわりすぎず、互いに楽しむ。</li></ul></article>
+        <article class="rule-block"><span class="rule-index">02 — CHARACTER</span><h3>キャラクター・能力</h3><ul><li>キャラ設定は世界観に沿わせ、能力の範囲・程度・条件を具体的に書く。</li><li>強すぎる能力、能力の封印・消去、無制限の復活は禁止。</li><li>無から魔力を生み出す能力、確定ロルに抵触する能力は禁止。</li><li>瞬間移動は距離50m以内・相手のすぐ近くへの転移不可・連発不可。</li><li>完全な機械のキャラは能力を使用できない。</li></ul></article>
+        <article class="rule-block"><span class="rule-index">03 — COMMUNITY</span><h3>オープンチャット全体</h3><ul><li>実写や既存キャラクターの画像、既存キャラの模倣は禁止。</li><li>キャラ画像は著作権フリー、AIイラスト、または作者の許可があるものを使用。</li><li>キャラシートは1キャラにつき1ノート。テンプレートを確認する。</li><li>組織の設立には審査が必要。詳細は専用ノートを確認。</li><li>暴言、不適切な名前、過度な宣伝や直接勧誘は禁止。</li></ul></article>
+        <article class="rule-block"><span class="rule-index">04 — LIVE TALK</span><h3>ライブトーク</h3><ul><li>開催するときは管理人・副管理人を呼ぶ。</li><li>暴言、愚痴、過激な下ネタは控える。</li><li>話しすぎず、ほかの参加者にも発言の機会を。</li><li>身内ネタや、初参加者が入りづらい話題に偏らない。</li></ul></article>
+      </div>
+      <div class="full-rules">
+        <p class="eyebrow">MORE DETAILS / CHARACTER &amp; COMMUNITY</p>
+        <h3>キャラクター作成時の追加確認</h3>
+        <details class="rule-accordion"><summary>能力の制限・禁止事項を詳しく見る <span>＋</span></summary><div><ul><li>能力は効果・程度・範囲・発動条件・持続時間・消費などを、他者が判断できる具体性で記載する。</li><li>能力の封印・消去、過度に強力な能力、確定ロルに抵触する能力は禁止。</li><li>他者の能力をコピーする場合、元の能力より弱くなるよう時間・回数などの制限を設ける。</li><li>瞬間移動は50m以内、相手のすぐ近くへの転移不可、連発不可。</li><li>制限のない即時復活、無から魔力を生み出す能力、第四の壁を超える能力は禁止。</li><li>街を半壊させるなど、世界観を変えてしまう規模の能力・ロルは控える。</li></ul></div></details>
+        <details class="rule-accordion"><summary>キャラクター画像・キャラシートについて <span>＋</span></summary><div><ul><li>実写や既存キャラクターの画像、既存キャラクターの模倣は禁止。偶然似てしまった場合に、確認なく相手を責めない。</li><li>画像は著作権フリーのもの、AIイラスト、または作者の許可を確認できるものを使用する。</li><li>猫耳など人間と異なる外見は、原則として能力によるものとして設定する。</li><li>キャラシートは1キャラにつき1ノート。テンプレート記載事項を基本的に必須とする。</li><li>キャラクターを動かす主の途中交代は禁止。キャラシート画像はキャラ本人や関連物に限る。</li></ul></div></details>
+        <details class="rule-accordion"><summary>世界観・参加・組織について <span>＋</span></summary><div><ul><li>飢餓発生後に三都市の外から来た設定、三都市の外へ行くロルは禁止。</li><li>組織設立には審査が必要。審査通過前の活動は不可。</li><li>ロードは加入から1か月経過後に作成可能で、1人につき1キャラクターのみ。</li><li>絡み部屋で主として発言する場合は主マークを付け、キャラクター発言と区別する。</li><li>サブトークルームでのスタンプ・ボイス・写真送信は禁止。ロル内の絵文字・顔文字も原則禁止。</li></ul></div></details>
+        <details class="rule-accordion"><summary>宣伝・二次創作・ライブトークについて <span>＋</span></summary><div><ul><li>宣伝はメイントークルームのスレッドで行い、連投やノートへの宣伝、トークやライブトークでの直接勧誘は禁止。</li><li>二次創作は歓迎。派生オープンチャット・ホームページ・公開小説など個人的な範囲を超える場合は、本オープンチャットが原案であることを明記する。</li><li>ライブトークの開催には管理人・副管理人を呼ぶ。暴言・愚痴・過激な下ネタ・身内だけの話題に偏らない。</li><li>本ページは案内用の要約。最終的にはオープンチャット内の最新のルールと管理陣の案内を優先する。</li></ul></div></details>
+      </div>
+      <p class="rules-note">※ここに掲載しているのは主なルールの要約です。参加後はオープンチャット内の最新のルール・各種ノートを必ず確認してください。</p>
+    </section>
+
+    <section class="join-section" id="join">
+      <div class="join-bg-word" aria-hidden="true">SURVIVE</div>
+      <div class="join-content">
+        <p class="eyebrow">YOUR STORY STARTS HERE</p>
+        <h2>それでも、<br><em>生きるのか。</em></h2>
+        <p>血に飢えた世界で、あなたは何を選ぶ？<br>誰かと手を取り合うのか。それとも、一人で進むのか。</p>
+        <a class="button button-primary join-button" id="joinLink" href="https://line.me/ti/g2/YBJdN0lMEcRNhHZN01siFtBR9MtS5yze7j6Mxw?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">オープンチャットに参加する <span>↗</span></a>
+        <p class="join-help" id="joinHelp">※LINEオープンチャット「BLOOD WΘRLD 【オリキャラ異能戦線】」へ移動します。</p>
+      </div>
+      <div class="join-footer"><span>BLOODWORLD</span><span>THE AGE OF BLOOD &amp; MAGIC</span><span>EST. 3XXX / 06.06</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="#top">BACK TO TOP ↑</a><a href="event.html">CURRENT EVENT : SNOWDOME DREAMER ❄</a><span>© BLOODWORLD / ORIGINAL ROLEPLAY WORLD</span></footer>
+</body>
+</html>
